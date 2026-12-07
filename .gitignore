@@ -1,0 +1,15 @@
+target/
+__pycache__/
+tools/bg-proxy/target/
+
+# Local opsec / scratch reports, databases, audio, env files
+tools/prepare_speedup_report.md
+tools/option_a_planner_wiring.md
+*.sqlite
+*.sqlite-*
+*.wav
+*.flac
+*.mp3
+*.log
+.env
+.env.*

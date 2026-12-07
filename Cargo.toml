@@ -1,0 +1,33 @@
+[package]
+name = "ai-copilot-rs"
+version = "2.0.0"
+edition = "2021"
+description = "Native Rust AI-DJ Co-Pilot Daemon with verified Beat This! analysis store, independent ai-audio-gate verifier, and 3-tier gated DSP renderer"
+
+[lib]
+name = "ai_copilot_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ai-copilot-rs"
+path = "src/main.rs"
+
+[[bin]]
+name = "ai-audio-gate"
+path = "src/bin/ai_audio_gate.rs"
+
+[dependencies]
+tiny_http = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = "0.32"
+symphonia = { version = "0.5", features = ["flac", "mp3", "pcm", "wav", "aac", "isomp4", "ogg", "vorbis"] }
+sha1 = "0.10"
+sha2 = "0.10"
+url = "2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = false

@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-dj.local/schemas/scoring_config.v1.json",
+  "title": "AI-DJ 7-Factor Live-Reloadable Scoring Configuration",
+  "description": "Hot-reloaded by ai-copilot-rs from $AI_DJ_ROOT/scoring_config.json (default ~/Library/Application Support/AI-DJ/scoring_config.json) with 0ms compile latency.",
+  "type": "object",
+  "required": ["schema_version", "core_weights", "tier_gates", "penalties", "tier_score_curves"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "profile_name": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "core_weights": {
+      "type": "object",
+      "description": "Primary 5-axis musical weights (normalized automatically if sum != 1.0).",
+      "required": ["vibe", "energy", "harmonic", "groove", "structure"],
+      "additionalProperties": false,
+      "properties": {
+        "vibe": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "energy": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "harmonic": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "groove": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "structure": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "sub_weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "energy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lufs": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "sub150": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "perc": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "section_vs_body_lufs": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+          }
+        },
+        "vibe": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cosine": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "brightness": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "body_perc": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "flatness": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "cocola_max_boost": { "type": "number", "minimum": 0.0, "maximum": 0.5 }
+          }
+        },
+        "groove": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "groove_hist": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "onset_density": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "half_time": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "octave_ok_mult": { "type": "number", "minimum": 0.1, "maximum": 1.0 },
+            "octave_mismatch_mult": { "type": "number", "minimum": 0.1, "maximum": 1.0 },
+            "cocola_boost": { "type": "number", "minimum": 0.0, "maximum": 0.5 }
+          }
+        },
+        "harmonic": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "camelot": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "chroma": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "chroma_clash_relax_pearson": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+          }
+        },
+        "structure": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "exit_breath": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "pre_groove": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "pre_level": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "vocal_space": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+          }
+        }
+      }
+    },
+    "tier_gates": {
+      "type": "object",
+      "required": ["vocal_over", "bass_swap_blend", "filter_wash"],
+      "additionalProperties": false,
+      "properties": {
+        "vocal_over": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_tempo_gap": { "type": "number", "minimum": 0.0, "maximum": 0.25 },
+            "min_bpm_conf": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "max_local_clash_st": { "type": "integer", "minimum": 0, "maximum": 6 },
+            "min_harmonic": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "min_vibe": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "min_energy": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "min_groove": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "max_lufs_diff_db": { "type": "number", "minimum": 0.5, "maximum": 20.0 },
+            "min_a_vocal_ratio": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "min_b_pre_lufs": { "type": "number", "minimum": -60.0, "maximum": 0.0 },
+            "min_b_pre_perc": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+          }
+        },
+        "bass_swap_blend": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_tempo_gap": { "type": "number", "minimum": 0.0, "maximum": 0.25 },
+            "min_bpm_conf": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "min_vibe": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "min_energy": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "min_groove": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "max_lufs_diff_db": { "type": "number", "minimum": 0.5, "maximum": 20.0 },
+            "dual_vocal_wall_a_min": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "dual_vocal_wall_b_pre_min": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "min_b_pre_perc": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "min_b_pre_lufs": { "type": "number", "minimum": -60.0, "maximum": 0.0 }
+          }
+        },
+        "filter_wash": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min_vibe": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "min_energy": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "max_lufs_diff_db": { "type": "number", "minimum": 0.5, "maximum": 20.0 },
+            "max_tempo_gap": { "type": "number", "minimum": 0.0, "maximum": 0.5 },
+            "harmonic_override_min": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+          }
+        }
+      }
+    },
+    "penalties": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vibe_floor": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "vibe_slope": { "type": "number", "minimum": 0.0, "maximum": 200.0 },
+        "energy_floor": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "energy_slope": { "type": "number", "minimum": 0.0, "maximum": 200.0 },
+        "lufs_diff_ceiling_db": { "type": "number", "minimum": 0.0, "maximum": 20.0 },
+        "lufs_diff_slope": { "type": "number", "minimum": 0.0, "maximum": 50.0 },
+        "octave_feel_mismatch": { "type": "number", "minimum": 0.0, "maximum": 50.0 },
+        "cocola_bonus_mult": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "cocola_bonus_cap": { "type": "number", "minimum": 0.0, "maximum": 25.0 }
+      }
+    },
+    "tier_score_curves": {
+      "type": "object",
+      "required": ["vocal_over", "bass_swap_blend", "filter_wash", "echo_out"],
+      "additionalProperties": false,
+      "properties": {
+        "vocal_over": { "$ref": "#/$defs/score_curve" },
+        "bass_swap_blend": { "$ref": "#/$defs/score_curve" },
+        "filter_wash": { "$ref": "#/$defs/score_curve" },
+        "echo_out": { "$ref": "#/$defs/score_curve" }
+      }
+    }
+  },
+  "$defs": {
+    "score_curve": {
+      "type": "object",
+      "required": ["base", "core_scale", "gap_cap", "gap_penalty"],
+      "additionalProperties": false,
+      "properties": {
+        "base": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+        "core_scale": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+        "gap_cap": { "type": "number", "minimum": 0.0, "maximum": 2.0 },
+        "gap_penalty": { "type": "number", "minimum": 0.0, "maximum": 300.0 }
+      }
+    }
+  }
+}
